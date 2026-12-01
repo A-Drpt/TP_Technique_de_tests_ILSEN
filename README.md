@@ -172,6 +172,15 @@ La représentation binaire de `Triangles` est donc en deux parties:
     chaque 4 bytes sont un `unsigned long` qui référence l'indice d'un sommet du
     triangle dans le `PointSet`.
 
+#### Convention binaire choisie pour l'implémentation
+
+La spécification décrit la taille des champs, mais ne précise pas l'ordre des
+octets. Cette implémentation utilise le format **little-endian** pour les
+compteurs, les coordonnées et les indices. Il s'agit d'une convention choisie
+pour le projet : tout composant qui échange ces données doit utiliser le même
+ordre. Ce choix ne change pas les triangles calculés ; il change seulement la
+façon dont leurs valeurs sont rangées dans les octets transmis.
+
 ## Attendus
 
 ### Contraintes techniques

@@ -19,7 +19,8 @@ def pointset_codec():
         pytest.fail("Module `triangulator.codec` absent: codec binaire à implémenter.")
     except ImportError:
         pytest.fail(
-            "Fonctions `encode_pointset`/`decode_pointset` absentes dans `triangulator.codec`."
+            "Fonctions `encode_pointset`/`decode_pointset` absentes dans "
+            "`triangulator.codec`."
         )
 
     return encode_pointset, decode_pointset
@@ -53,3 +54,11 @@ def test_decode_pointset_rejette_payload_tronque(pointset_codec):
 
     with pytest.raises(ValueError):
         decode_pointset(payload_tronque)
+
+
+def test_encode_pointset_rejette_point_sans_deux_coordonnees(pointset_codec):
+    """Chaque point doit fournir exactement une coordonnée X et une Y."""
+    encode_pointset, _ = pointset_codec
+
+    with pytest.raises(ValueError):
+        encode_pointset([(1.0,)])

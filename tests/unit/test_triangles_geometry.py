@@ -41,6 +41,7 @@ def test_points_superposes_ne_creent_pas_de_triangles_degeneres(triangulate):
     ]
     triangles = triangulate(points)
 
+    assert triangles
     assert all(len(set(triangle)) == 3 for triangle in triangles)
     assert all(_triangle_area2(points, triangle) != 0 for triangle in triangles)
 
@@ -59,6 +60,7 @@ def test_aucune_arete_partagee_par_plus_de_deux_triangles(triangulate):
     triangles = triangulate(points)
     edge_count = _edge_counter(triangles)
 
+    assert triangles
     assert all(count <= 2 for count in edge_count.values())
 
 
@@ -86,6 +88,7 @@ def test_triangle_retourne_ne_contient_pas_de_sommet_duplique(triangulate):
     points = [(0.0, 0.0), (1.5, 0.0), (0.2, 1.2), (1.0, 1.0)]
     triangles = triangulate(points)
 
+    assert triangles
     assert all(len(set(triangle)) == 3 for triangle in triangles)
 
 
@@ -94,4 +97,15 @@ def test_indices_de_triangles_restent_dans_les_bornes(triangulate):
     points = [(-1.0, -1.0), (2.0, -1.0), (2.0, 2.0), (-1.0, 2.0), (0.5, 0.5)]
     triangles = triangulate(points)
 
+    assert triangles
     assert all(0 <= idx < len(points) for triangle in triangles for idx in triangle)
+
+
+def test_point_sur_une_arete_ne_cree_pas_de_triangle_degenere(triangulate):
+    """Un point sur le bord reste utilisable sans créer de triangle plat."""
+    points = [(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (1.0, 0.0)]
+    triangles = triangulate(points)
+
+    assert triangles
+    assert any(3 in triangle for triangle in triangles)
+    assert all(_triangle_area2(points, triangle) != 0 for triangle in triangles)

@@ -1,4 +1,7 @@
+"""Fixtures partagées des tests du Triangulator."""
+
 import pytest
+
 
 @pytest.fixture
 def triangulate():

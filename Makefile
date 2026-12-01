@@ -1,13 +1,13 @@
 .PHONY: test unit_test perf_test coverage lint doc
 
 test:
-	pytest -q
+	python -m pytest -q
 
 unit_test:
-	pytest -m "not perf" -q
+	python -m pytest -m "not perf" -q
 
 perf_test:
-	pytest -m perf -q
+	python -m pytest -m perf -q -s
 
 coverage:
 	coverage run -m pytest
@@ -17,4 +17,4 @@ lint:
 	ruff check .
 
 doc:
-	pdoc3 --html --output-dir docs triangulator
+	pdoc3 --html --output-dir docs --force triangulator
